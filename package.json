@@ -1,0 +1,75 @@
+{
+  "name": "weekly-time-scheduler",
+  "private": true,
+  "version": "0.2.0",
+  "workspaces": [
+    "fixtures/react18"
+  ],
+  "description": "A controlled React scheduler for normalized weekly time windows.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./style.css": {
+      "types": "./style.css.d.ts",
+      "default": "./dist/style.css"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist/index.js",
+    "dist/index.d.ts",
+    "dist/WeeklyTimeScheduler.d.ts",
+    "dist/types.d.ts",
+    "dist/style.css",
+    "docs/styling.md",
+    "style.css.d.ts"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run build:lib",
+    "build:lib": "vite build --logLevel warn --config vite.lib.config.ts && tsc -p tsconfig.lib.json",
+    "build:demo": "npm run typecheck && vite build --outDir demo-dist",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run && npm run test:react18 && npm run test:styles",
+    "test:react18": "vitest run --config vitest.react18.config.mjs",
+    "test:styles": "node scripts/verify-styles.mjs",
+    "verify:package": "node scripts/verify-package-artifact.mjs",
+    "preview": "vite preview --outDir demo-dist",
+    "prepack": "npm run build",
+    "test:browser": "npm run build:demo && node scripts/verify-demo.mjs"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.10",
+    "@types/react-dom": "^19.1.7",
+    "@vitejs/plugin-react": "^6.0.4",
+    "jsdom": "^29.1.1",
+    "playwright": "^1.63.0",
+    "postcss": "^8.5.23",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "typescript": "^5.9.2",
+    "vite": "^8.1.5",
+    "vitest": "^4.1.10"
+  },
+  "peerDependencies": {
+    "react": "^18.2.0 || ^19.0.0"
+  },
+  "author": "Martin Guenther",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/martinguenther/weekly-time-scheduler.git"
+  },
+  "homepage": "https://github.com/martinguenther/weekly-time-scheduler#readme",
+  "bugs": {
+    "url": "https://github.com/martinguenther/weekly-time-scheduler/issues"
+  }
+}

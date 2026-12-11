@@ -1,0 +1,16 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "declaration": true,
+    "declarationDir": "dist",
+    "emitDeclarationOnly": true,
+    "noEmit": false,
+    "rootDir": "src"
+  },
+  "include": [
+    "src/index.ts",
+    "src/WeeklyTimeScheduler.tsx",
+    "src/types.ts"
+  ],
+  "exclude": ["src/demo", "tests", "examples"]
+}

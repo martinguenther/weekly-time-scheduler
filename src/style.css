@@ -1,0 +1,414 @@
+@layer weekly-time-scheduler {
+  .weekly-time-scheduler {
+    --weekly-time-scheduler-accent: #2563eb;
+    --weekly-time-scheduler-border: #d8dee8;
+    --weekly-time-scheduler-slot-border: #edf0f5;
+    --weekly-time-scheduler-surface: #ffffff;
+    --weekly-time-scheduler-header-surface: #f1f5f9;
+    --weekly-time-scheduler-text: #172033;
+    --weekly-time-scheduler-header-text: #475569;
+    --weekly-time-scheduler-unselected: #f8fafc;
+    --weekly-time-scheduler-hover: #e8eef8;
+    --weekly-time-scheduler-marked: #1c9700;
+    --weekly-time-scheduler-on-accent: #ffffff;
+    --weekly-time-scheduler-handle: color-mix(
+      in srgb,
+      var(--weekly-time-scheduler-accent) 74%,
+      #000000
+    );
+  }
+}
+
+.weekly-time-scheduler {
+  box-sizing: border-box;
+  width: 100%;
+  color: var(--weekly-time-scheduler-text);
+  font: inherit;
+}
+
+.weekly-time-scheduler *,
+.weekly-time-scheduler *::before,
+.weekly-time-scheduler *::after {
+  box-sizing: inherit;
+}
+
+.weekly-time-scheduler button {
+  margin: 0;
+  color: inherit;
+  font: inherit;
+  text-transform: none;
+}
+
+.weekly-time-scheduler:focus {
+  outline: none;
+}
+
+.weekly-time-scheduler .weekly-time-scheduler__scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  scroll-padding-left: 7.5rem;
+  border: 1px solid var(--weekly-time-scheduler-border);
+  border-radius: 10px;
+  background: var(--weekly-time-scheduler-surface);
+}
+
+.weekly-time-scheduler .weekly-time-scheduler__matrix {
+  width: 100%;
+  min-width: 60rem;
+  border-collapse: separate;
+  border-spacing: 0;
+  color: inherit;
+  font: inherit;
+  table-layout: fixed;
+}
+
+.weekly-time-scheduler .weekly-time-scheduler__corner,
+.weekly-time-scheduler .weekly-time-scheduler__day-label {
+  width: 7.5rem;
+}
+
+.weekly-time-scheduler .weekly-time-scheduler__corner,
+.weekly-time-scheduler .weekly-time-scheduler__hour-label {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  height: 2.25rem;
+  padding: 0;
+  border-right: 1px solid var(--weekly-time-scheduler-border);
+  border-bottom: 1px solid var(--weekly-time-scheduler-border);
+  background: var(--weekly-time-scheduler-header-surface);
+}
+
+.weekly-time-scheduler .weekly-time-scheduler__corner {
+  left: 0;
+  z-index: 4;
+}
+
+.weekly-time-scheduler .weekly-time-scheduler__hour-label {
+  color: var(--weekly-time-scheduler-header-text);
+  font-size: 0.6875rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-align: center;
+}
+
+.weekly-time-scheduler .weekly-time-scheduler__day-label {
+  position: sticky;
+  left: 0;
+  z-index: 3;
+  height: 2.75rem;
+  padding: 0 0.875rem;
+  border-right: 1px solid var(--weekly-time-scheduler-border);
+  border-bottom: 1px solid var(--weekly-time-scheduler-border);
+  background: var(--weekly-time-scheduler-surface);
+  font-size: 0.8125rem;
+  font-weight: 650;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.weekly-time-scheduler .weekly-time-scheduler__cell-container {
+  position: relative;
+  height: 2.75rem;
+  padding: 0;
+  border-right: 1px solid var(--weekly-time-scheduler-slot-border);
+  border-bottom: 1px solid var(--weekly-time-scheduler-border);
+  background: var(--weekly-time-scheduler-unselected);
+}
+
+.weekly-time-scheduler .weekly-time-scheduler__resize-handle {
+  appearance: none;
+  position: absolute;
+  top: 50%;
+  z-index: 7;
+  width: 0.5rem;
+  height: calc(100% - 0.4rem);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: ew-resize;
+  opacity: 0;
+  touch-action: none;
+  transform: translateY(-50%);
+  transition: opacity 100ms ease;
+}
+
+.weekly-time-scheduler .weekly-time-scheduler__resize-handle::after {
+  position: absolute;
+  top: 15%;
+  bottom: 15%;
+  left: 50%;
+  width: 0.16rem;
+  border-radius: 999px;
+  background: var(--weekly-time-scheduler-on-accent);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--weekly-time-scheduler-text) 45%, transparent),
+    0 1px 3px color-mix(in srgb, var(--weekly-time-scheduler-text) 30%, transparent);
+  content: "";
+  transform: translateX(-50%);
+}
+
+.weekly-time-scheduler .weekly-time-scheduler__resize-handle--start {
+  left: -0.25rem;
+}
+
+.weekly-time-scheduler .weekly-time-scheduler__resize-handle--end {
+  right: -0.25rem;
+}
+
+.weekly-time-scheduler .weekly-time-scheduler__resize-handle[data-visible="true"],
+.weekly-time-scheduler.weekly-time-scheduler--resizing
+  .weekly-time-scheduler__resize-handle,
+.weekly-time-scheduler .weekly-time-scheduler__resize-handle:hover,
+.weekly-time-scheduler .weekly-time-scheduler__resize-handle:focus-visible {
+  opacity: 1;
+}
+
+.weekly-time-scheduler .weekly-time-scheduler__resize-handle:focus-visible {
+  outline: 2px solid var(--weekly-time-scheduler-on-accent);
+  outline-offset: -2px;
+  background: var(--weekly-time-scheduler-handle);
+}
+
+.weekly-time-scheduler .weekly-time-scheduler__move-handle {
+  appearance: none;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 8;
+  display: grid;
+  width: 1rem;
+  height: 1.35rem;
+  padding: 0;
+  place-items: center;
+  border: 1px solid
+    color-mix(
+      in srgb,
+      var(--weekly-time-scheduler-on-accent) 75%,
+      transparent
+    );
+  border-radius: 4px;
+  color: var(--weekly-time-scheduler-on-accent);
+  background: var(--weekly-time-scheduler-handle);
+  box-shadow: 0 1px 4px
+    color-mix(in srgb, var(--weekly-time-scheduler-text) 35%, transparent);
+  cursor: grab;
+  opacity: 0;
+  touch-action: none;
+  transform: translate(-50%, -50%);
+  transition: opacity 100ms ease;
+}
+
+.weekly-time-scheduler .weekly-time-scheduler__move-handle::after {
+  font-size: 0.65rem;
+  font-weight: 800;
+  line-height: 1;
+  content: "⬌";
+}
+
+.weekly-time-scheduler .weekly-time-scheduler__move-handle[data-centered-on-boundary="true"] {
+  left: 100%;
+}
+
+.weekly-time-scheduler .weekly-time-scheduler__move-handle[data-visible="true"],
+.weekly-time-scheduler.weekly-time-scheduler--moving
+  .weekly-time-scheduler__move-handle,
+.weekly-time-scheduler .weekly-time-scheduler__move-handle:hover,
+.weekly-time-scheduler .weekly-time-scheduler__move-handle:focus-visible {
+  opacity: 1;
+}
+
+.weekly-time-scheduler.weekly-time-scheduler--moving
+  .weekly-time-scheduler__move-handle {
+  cursor: grabbing;
+}
+
+.weekly-time-scheduler .weekly-time-scheduler__move-handle:focus-visible {
+  outline: 2px solid var(--weekly-time-scheduler-on-accent);
+  outline-offset: 2px;
+}
+
+.weekly-time-scheduler .weekly-time-scheduler__cell-container--short-range
+  .weekly-time-scheduler__resize-handle--start {
+  top: 16.666%;
+  height: 33.333%;
+}
+
+.weekly-time-scheduler .weekly-time-scheduler__cell-container--short-range
+  .weekly-time-scheduler__move-handle {
+  top: 50%;
+  height: 33.333%;
+}
+
+.weekly-time-scheduler .weekly-time-scheduler__cell-container--short-range
+  .weekly-time-scheduler__resize-handle--end {
+  top: 83.333%;
+  height: 33.333%;
+}
+
+.weekly-time-scheduler .weekly-time-scheduler__cell-container--hour-end {
+  border-right-color: var(--weekly-time-scheduler-border);
+}
+
+.weekly-time-scheduler .weekly-time-scheduler__cell-container[data-marked="true"] {
+  background: var(--weekly-time-scheduler-marked);
+}
+
+.weekly-time-scheduler .weekly-time-scheduler__cell {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--weekly-time-scheduler-unselected);
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.weekly-time-scheduler .weekly-time-scheduler__cell:hover {
+  background: var(--weekly-time-scheduler-hover);
+}
+
+.weekly-time-scheduler .weekly-time-scheduler__cell[data-selected="true"] {
+  background: var(--weekly-time-scheduler-accent);
+  box-shadow: inset 0 0 0 1px
+    color-mix(
+      in srgb,
+      var(--weekly-time-scheduler-on-accent) 18%,
+      transparent
+    );
+  cursor: pointer;
+}
+
+.weekly-time-scheduler .weekly-time-scheduler__cell[data-selected="true"]:hover {
+  filter: brightness(0.96);
+}
+
+.weekly-time-scheduler .weekly-time-scheduler__cell[data-marked="true"],
+.weekly-time-scheduler .weekly-time-scheduler__cell[data-marked="true"]:hover {
+  background: var(--weekly-time-scheduler-marked);
+  box-shadow: none;
+  filter: none;
+}
+
+.weekly-time-scheduler .weekly-time-scheduler__cell-container--marked-range-start
+  .weekly-time-scheduler__cell[data-marked="true"] {
+  border-radius: 0.35rem 0 0 0.35rem;
+}
+
+.weekly-time-scheduler .weekly-time-scheduler__cell-container--marked-range-end
+  .weekly-time-scheduler__cell[data-marked="true"] {
+  border-radius: 0 0.35rem 0.35rem 0;
+}
+
+.weekly-time-scheduler .weekly-time-scheduler__cell-container--marked-range-start.weekly-time-scheduler__cell-container--marked-range-end
+  .weekly-time-scheduler__cell[data-marked="true"] {
+  border-radius: 0.35rem;
+}
+
+.weekly-time-scheduler .weekly-time-scheduler__delete {
+  margin-top: 0.75rem;
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--weekly-time-scheduler-border);
+  border-radius: 0.5rem;
+  background: var(--weekly-time-scheduler-surface);
+  color: var(--weekly-time-scheduler-text);
+  cursor: pointer;
+}
+
+.weekly-time-scheduler .weekly-time-scheduler__delete:hover {
+  background: var(--weekly-time-scheduler-hover);
+}
+
+.weekly-time-scheduler .weekly-time-scheduler__cell:focus-visible {
+  position: relative;
+  z-index: 5;
+  outline: 3px solid var(--weekly-time-scheduler-accent);
+  outline-offset: -3px;
+  box-shadow: inset 0 0 0 4px var(--weekly-time-scheduler-on-accent);
+}
+
+.weekly-time-scheduler .weekly-time-scheduler__cell-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.weekly-time-scheduler.weekly-time-scheduler--disabled {
+  opacity: 0.58;
+}
+
+.weekly-time-scheduler.weekly-time-scheduler--disabled
+  .weekly-time-scheduler__cell,
+.weekly-time-scheduler.weekly-time-scheduler--readonly
+  .weekly-time-scheduler__cell {
+  cursor: default;
+}
+
+.weekly-time-scheduler.weekly-time-scheduler--readonly
+  .weekly-time-scheduler__cell:hover {
+  background: var(--weekly-time-scheduler-unselected);
+}
+
+.weekly-time-scheduler.weekly-time-scheduler--readonly
+  .weekly-time-scheduler__cell[data-selected="true"]:hover {
+  background: var(--weekly-time-scheduler-accent);
+  filter: none;
+}
+
+@media (hover: none) {
+  .weekly-time-scheduler .weekly-time-scheduler__resize-handle {
+    width: 1rem;
+    opacity: 1;
+  }
+
+  .weekly-time-scheduler .weekly-time-scheduler__move-handle {
+    opacity: 1;
+  }
+
+  .weekly-time-scheduler .weekly-time-scheduler__resize-handle--start {
+    left: 0;
+  }
+
+  .weekly-time-scheduler .weekly-time-scheduler__resize-handle--end {
+    right: 0;
+  }
+
+  .weekly-time-scheduler .weekly-time-scheduler__resize-handle--start::after {
+    left: 0;
+    transform: translateX(-50%);
+  }
+
+  .weekly-time-scheduler .weekly-time-scheduler__resize-handle--end::after {
+    right: 0;
+    left: auto;
+    transform: translateX(50%);
+  }
+
+  .weekly-time-scheduler .weekly-time-scheduler__cell-container--single-slot-range
+    .weekly-time-scheduler__resize-handle {
+    width: 100%;
+  }
+
+  .weekly-time-scheduler .weekly-time-scheduler__cell-container--short-range
+    .weekly-time-scheduler__move-handle {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .weekly-time-scheduler .weekly-time-scheduler__cell {
+    transition:
+      background-color 90ms ease,
+      filter 90ms ease;
+  }
+}

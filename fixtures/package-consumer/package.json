@@ -1,0 +1,23 @@
+{
+  "name": "weekly-time-scheduler-package-consumer",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "check": "npm run check:runtime && npm run typecheck && npm run build",
+    "check:runtime": "node scripts/verify-package.mjs",
+    "typecheck": "tsc --noEmit && tsc --noEmit --module NodeNext --moduleResolution NodeNext"
+  },
+  "dependencies": {
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.10",
+    "@types/react-dom": "^19.1.7",
+    "@vitejs/plugin-react": "^6.0.4",
+    "typescript": "^5.9.2",
+    "vite": "^8.1.5"
+  }
+}
