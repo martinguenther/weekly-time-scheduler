@@ -469,9 +469,8 @@ export function WeeklyTimeScheduler({
 
   function deleteMarkedRange() {
     if (!canEdit || !markedRange) return;
-    gridRef.current?.querySelector<HTMLButtonElement>(
-      'button[data-slot][tabindex="0"]',
-    )?.focus({ preventScroll: true });
+    // A focus ring on an empty slot can look like part of the deleted block.
+    gridRef.current?.querySelector("table")?.focus({ preventScroll: true });
     setMarkedRange(null);
     emitSet(deleteRange(controlledSet, markedRange));
   }
@@ -520,6 +519,7 @@ export function WeeklyTimeScheduler({
       <div className="weekly-time-scheduler__scroll">
         <table
           className="weekly-time-scheduler__matrix"
+          tabIndex={-1}
           aria-label={ariaLabel}
           onKeyDown={navigateSchedule}
           onPointerMove={trackCapturedPointer}

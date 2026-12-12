@@ -23,14 +23,14 @@ function nextSlot(key: string, slot: number): number | undefined {
 
 export function navigateSchedule(event: KeyboardEvent<HTMLTableElement>) {
   if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-  const button = event.target;
+  const table = event.currentTarget;
+  const activeCell = table.querySelector<HTMLButtonElement>('button[tabindex="0"]');
+  const button = event.target === table ? activeCell : event.target;
   if (!(button instanceof HTMLButtonElement)) return;
 
-  const table = event.currentTarget;
   const cell = button.closest("td");
   const block = cell?.dataset.block;
   const slot = button.dataset.slot;
-  const activeCell = table.querySelector<HTMLButtonElement>('button[tabindex="0"]');
 
   if (event.key === "Escape" && slot === undefined) {
     event.preventDefault();

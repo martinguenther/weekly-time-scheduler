@@ -42,6 +42,22 @@ try {
   await page.mouse.up();
   assert.deepEqual(await schedule(), expected);
 
+  const assertCleared = async () => {
+    assert.deepEqual(await schedule(), []);
+    assert.equal(await page.locator(
+      'table [data-selected="true"], table [data-marked="true"], table :focus',
+    ).count(), 0);
+  };
+  const middle = await center(90);
+  await page.mouse.click(middle.x, middle.y);
+  await page.keyboard.press("Delete");
+  await assertCleared();
+  assert.ok(await page.locator(".weekly-time-scheduler__scroll").evaluate(
+    (element) => getComputedStyle(element).outlineStyle !== "none",
+  ));
+  await page.keyboard.press("ArrowRight");
+  assert.ok(await page.locator("table button[data-slot]:focus-visible").count());
+
   await clear.click();
   const client = await page.context().newCDPSession(page);
   const touch = (type, touchPoints) =>
@@ -53,7 +69,7 @@ try {
   const tap = await center(75);
   await page.touchscreen.tap(tap.x, tap.y);
   await page.getByRole("button", { name: "Delete selected block" }).tap();
-  assert.deepEqual(await schedule(), []);
+  await assertCleared();
 
   await cell(0).focus();
   await page.keyboard.press("ArrowRight");

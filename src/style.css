@@ -52,6 +52,15 @@
   background: var(--weekly-time-scheduler-surface);
 }
 
+.weekly-time-scheduler .weekly-time-scheduler__scroll:has(> table:focus-visible) {
+  outline: 3px solid var(--weekly-time-scheduler-accent);
+  outline-offset: 2px;
+}
+
+.weekly-time-scheduler .weekly-time-scheduler__matrix:focus-visible {
+  outline: none;
+}
+
 .weekly-time-scheduler .weekly-time-scheduler__matrix {
   width: 100%;
   min-width: 60rem;
