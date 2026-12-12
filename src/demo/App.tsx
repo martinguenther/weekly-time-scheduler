@@ -176,6 +176,13 @@ export function App() {
         )}
         <pre>{JSON.stringify(schedule, null, 2)}</pre>
       </details>
+
+      <footer className="demo-footer">
+        <span>
+          Originally built for <a href="https://www.autoreply365.com">AutoReply365</a>
+        </span>
+        <span>Open source under the MIT License</span>
+      </footer>
     </main>
   );
 }

@@ -103,4 +103,10 @@ The editor targets modern browsers with pointer events. Use it in a client compo
 
 Run `npm ci` and `npm run dev` for the demo. See [Contributing](https://github.com/martinguenther/weekly-time-scheduler/blob/main/CONTRIBUTING.md) for tests and package checks.
 
-Created by [Martin Guenther](https://github.com/martinguenther). Released under the [MIT License](LICENSE).
+## About this project
+
+I originally built Weekly Time Scheduler for [AutoReply365](https://www.autoreply365.com). I decided to open-source it so other developers can easily integrate it into their own applications.
+
+It's free for everyone to use, modify, and distribute, including in commercial projects, under the [MIT License](LICENSE).
+
+Created by [Martin Guenther](https://github.com/martinguenther).
